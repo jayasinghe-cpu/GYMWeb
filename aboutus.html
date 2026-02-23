@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us - LifeStyle Gym</title>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+
+            background: url("https://images.unsplash.com/photo-1558611848-73f7eb4001a1?q=80&w=1920&auto=format")
+                no-repeat center center/cover;
+            background-attachment: fixed;
+
+            color: #fff;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: -1;
+        }
+
+        header {
+            background: linear-gradient(90deg, #ff0000, #550000);
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 45px;
+            letter-spacing: 3px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: #111;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: #fff;
+            margin: 0 20px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff0000;
+            transform: scale(1.1);
+        }
+
+        .about-section {
+            padding: 60px;
+            max-width: 1000px;
+            margin: auto;
+            text-align: center;
+        }
+
+        /* UPDATED: Removed glow from these headings */
+        .about-section h2 {
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: white;
+            text-shadow: none;    /* <-- No glow */
+        }
+
+        .about-section p {
+            font-size: 18px;
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .team {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+
+        .member {
+            width: 30%;
+            background: rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(18px);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 15px;
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.25);
+            border: 1px solid rgba(255,0,0,0.25);
+            transition: 0.3s;
+        }
+
+        .member:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.5);
+        }
+
+        .member img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .member h3 {
+            margin-bottom: 10px;
+            font-size: 22px;
+            color: #ff1a1a;
+            text-shadow: 0 0 10px rgba(255,0,0,0.5);
+        }
+
+        .contact-box {
+            margin-top: 60px;
+            padding: 40px;
+            background: rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(18px);
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.25);
+            border: 1px solid rgba(255,0,0,0.25);
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: left;
+        }
+
+        /* Contact Us title remains white but also NO glow */
+        .contact-box h2 {
+            font-size: 35px;
+            color: white;
+            text-shadow: none;  /* <-- Removed glow */
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .contact-box p {
+            font-size: 18px;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        footer {
+            background-color: #111;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+        }
+        #logoutBtn {
+    position: absolute;
+    top: 20px;        /* distance from top */
+    right: 20px;      /* distance from right */
+    padding: 10px 20px;
+    background: #000; /* black background */
+    color: #fff;      /* white text */
+    font-weight: bold;
+    border: 2px solid #ff0000; /* optional red border */
+    border-radius: 12px;
+    cursor: pointer;
+    z-index: 3;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.9), 0 0 25px rgba(255, 0, 0, 0.6); /* glowing effect */
+    text-shadow: 0 0 8px #ff0000; /* glowing text */
+    transition: 0.3s;
+}
+
+#logoutBtn:hover {
+    box-shadow: 0 0 20px rgba(0,0,0,1), 0 0 30px rgba(255,0,0,0.9);
+    transform: scale(1.05);
+    background: #111; /* slightly lighter black */
+}
+#logoutBtn {
+    text-decoration: none;   /* removes underline */
+    font-family: inherit;    /* keep same font as page */
+    font-size: 16px;         /* adjust as needed */
+}
+#logoutBtn, #logoutBtn:hover {
+    text-decoration: none !important;
+}
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>LIFESTYLE GYM</h1>
+        <p>Strength | Discipline | Transformation</p>
+    </header>
+        <?php 
+    session_start(); 
+    if (isset($_SESSION['user'])) { 
+    ?>
+        <a href="logout.php" class="logout-btn" id="logoutBtn">Logout</a>
+    <?php 
+    } 
+    ?>
+
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="aboutus.html">About</a>
+        <a href="membership.html">Membership</a>
+    </nav>
+
+    <div class="about-section" id="about">
+
+        <h2>About Us</h2>
+
+        <p>
+            Lifestyle GYM is a premier fitness community in Mathugama, Sri Lanka, dedicated to creating a welcoming and motivating environment for all. With state of the art facilities for strength training, 
+            cardio, and cross training, we support everyone from beginners to professional models and actors in achieving their fitness goals. Our mission is simple, empower individuals to transform their lives through expert
+             guidance, modern equipment, and a friendly atmosphere that inspires confidence and health.
+        </p>
+
+        <h2>Meet Our Team</h2>
+
+        <div class="team">
+
+            <div class="member">
+                <img src="images/head.jpeg" alt="Coach head">
+                <h3>Viraj Perera</h3>
+                <p>Head Coach with 10+ years in strength training and bodybuilding.</p>
+            </div>
+
+            <div class="member">
+                <img src="images/jonny.jpeg" alt="Coach jonny">
+                <h3>Anson Perera</h3>
+                <p>Elite certified fitness coach specializing in advanced strength and conditioning.</p>
+            </div>
+
+            <div class="member">
+                <img src="images/kevin.jpeg" alt="Nutritionist kevin">
+                <h3>Kevin Perera</h3>
+                <p>Nutrition expert creating personalized diet plans for client success.</p>
+            </div>
+
+        </div>
+
+        <div class="contact-box">
+            <h2>Contact Us</h2>
+
+            <p><strong>Address:</strong> No116, Agalawatta road , MathugamaMathugama, Sri Lanka</p>
+            <p><strong>Email:</strong> lifestylegymsl@gmail.com</p>
+            <p><strong>Phone:</strong> +94 74 283 2008</p>
+            <p><strong>Opening Hours:</strong> Monday – Sunday | 5:00 AM – 10:00 PM</p>
+            <p><strong>Social Media:</strong> Instagram | Facebook | TikTok (@LifestyleGymSL)</p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>PowerFit Gym | All Rights Reserved | 2025</p>
+    </footer>
+
+</body>
+</html>
